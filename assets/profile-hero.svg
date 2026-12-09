@@ -1,186 +1,259 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="610" viewBox="0 0 1180 610" role="img" aria-labelledby="title desc">
-  <title id="title">ItIsAlireza developer profile hero</title>
-  <desc id="desc">Animated GitHub profile banner with an Alireza monogram and terminal-style developer profile.</desc>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1180" height="610" viewBox="0 0 1180 610"
+     role="img" aria-labelledby="title description">
+  <title id="title">Alireza Shirzad — developer profile</title>
+  <desc id="description">
+    Alireza is a full-stack engineer and AstroDevs co-founder building ATLAS
+    live on Kick. His orange tabby Garfield walks beneath the terminal.
+  </desc>
 
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#050505"/>
-      <stop offset=".5" stop-color="#151515"/>
-      <stop offset="1" stop-color="#050505"/>
-    </linearGradient>
-
-    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#171717" stop-opacity=".98"/>
-      <stop offset=".6" stop-color="#202020" stop-opacity=".88"/>
-      <stop offset="1" stop-color="#0b0b0b" stop-opacity=".96"/>
-    </linearGradient>
-
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#7c3aed">
-        <animate attributeName="stop-color" values="#7c3aed;#22d3ee;#10b981;#7c3aed" dur="10s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset=".5" stop-color="#22d3ee">
-        <animate attributeName="stop-color" values="#22d3ee;#10b981;#7c3aed;#22d3ee" dur="10s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="1" stop-color="#10b981">
-        <animate attributeName="stop-color" values="#10b981;#7c3aed;#22d3ee;#10b981" dur="10s" repeatCount="indefinite"/>
-      </stop>
-    </linearGradient>
-
-    <radialGradient id="glowA" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#7c3aed" stop-opacity=".16"/>
-      <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
-    </radialGradient>
-
-    <radialGradient id="glowB" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#22d3ee" stop-opacity=".14"/>
-      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
-    </radialGradient>
-
-    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.45" fill="#e5e7eb" opacity=".74"/>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#253243"/>
     </pattern>
 
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#000" flood-opacity=".5"/>
-    </filter>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2.5" fill="white"/>
+    </pattern>
 
-    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="8" result="b"/>
-      <feMerge>
-        <feMergeNode in="b"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-
-    <clipPath id="frameClip">
-      <rect width="1180" height="610" rx="34"/>
-    </clipPath>
-
-    <mask id="monoMask">
-      <rect width="100%" height="100%" fill="black"/>
-      <text x="242" y="375" text-anchor="middle"
-            font-family="Arial Black, Inter, Arial, sans-serif"
-            font-size="260" font-weight="900" fill="white">A</text>
+    <mask id="dot-mask" maskUnits="userSpaceOnUse"
+          x="70" y="95" width="310" height="220">
+      <rect x="70" y="95" width="310" height="220" fill="url(#dots)"/>
     </mask>
 
-    <clipPath id="terminalClip">
-      <rect x="510" y="143" width="568" height="360" rx="14">
-        <animate attributeName="height" values="0;360" dur="1.2s" begin=".55s" fill="freeze"/>
-      </rect>
+    <path id="letter-a" fill-rule="evenodd"
+          d="M93 291L160 115H207L275 291H228L215 254H154L141 291Z
+             M166 220H203L185 168Z"/>
+
+    <clipPath id="letter-clip">
+      <use href="#letter-a" clip-rule="evenodd"/>
     </clipPath>
+
+    <clipPath id="walkway">
+      <rect x="26" y="461" width="1128" height="110"/>
+    </clipPath>
+
+    <style>
+      text {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        fill: #eaf0f6;
+      }
+
+      .muted { fill: #a4b5c7 }
+      .ginger { fill: #f4b779 }
+      .keyword { fill: #bdacf0 }
+      .value { fill: #acd6c5 }
+      .small { font-size: 16px }
+      .code { font-size: 19px }
+
+      /* A brief terminal intro, followed by a fully readable profile. */
+      .command-cover {
+        animation: type-command 1s steps(8, end) .25s both;
+      }
+      .line {
+        animation: reveal-line .32s ease-out backwards;
+        animation-delay: var(--delay, 0s);
+      }
+      .cursor { animation: blink 1.15s step-end infinite }
+      .live-dot { animation: live-pulse 3.6s ease-in-out infinite }
+      .scan { animation: scan-letter 8s linear infinite }
+
+      @keyframes type-command {
+        from { transform: translateX(0) }
+        to   { transform: translateX(100px) }
+      }
+      @keyframes reveal-line {
+        from { opacity: 0; transform: translateY(3px) }
+        to   { opacity: 1; transform: translateY(0) }
+      }
+      @keyframes blink {
+        0%, 48% { opacity: 1 }
+        49%, 100% { opacity: 0 }
+      }
+      @keyframes live-pulse {
+        0%, 100% { opacity: .55 }
+        50% { opacity: 1 }
+      }
+      @keyframes scan-letter {
+        0%, 55% { transform: translateY(0) }
+        90%, 100% { transform: translateY(216px) }
+      }
+
+      /* Each paw has a planted phase and a lifted return phase.
+         The rear paws follow the front paws with a slight delay. */
+      .cross { animation: cross 18s linear infinite }
+      .torso { animation: shoulder-roll .72s steps(2, end) infinite }
+      .paw { animation: stride .72s linear infinite }
+      .front-near { animation-delay: -.36s }
+      .hind-far   { animation-delay: -.44s }
+      .hind-near  { animation-delay: -.08s }
+      .tail {
+        transform-origin: 23px 20px;
+        animation: tail-sway 1.44s ease-in-out infinite;
+      }
+
+      @keyframes cross {
+        from { transform: translateX(-290px) }
+        to   { transform: translateX(1070px) }
+      }
+      @keyframes stride {
+        0%, 100% { transform: translate(3px, 0) }
+        48% { transform: translate(-3px, 0) }
+        65% { transform: translate(-2px, -2px) }
+        83% { transform: translate(2px, -2px) }
+      }
+      @keyframes shoulder-roll {
+        0%, 50%, 100% { transform: translateY(0) }
+        25%, 75% { transform: translateY(-.65px) }
+      }
+      @keyframes tail-sway {
+        0%, 100% { transform: rotate(-5deg) }
+        50% { transform: rotate(6deg) }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .command-cover { display: none }
+        .line, .cursor, .live-dot, .scan, .cross, .torso, .paw, .tail {
+          animation: none;
+        }
+      }
+    </style>
   </defs>
 
-  <g clip-path="url(#frameClip)">
-    <rect width="1180" height="610" fill="url(#bg)"/>
+  <rect x="1" y="1" width="1178" height="608" rx="20"
+        fill="#101822" stroke="#344156"/>
 
-    <circle cx="160" cy="120" r="220" fill="url(#glowA)">
-      <animateTransform attributeName="transform" type="translate" values="0 0;32 20;0 0" dur="10s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="1010" cy="130" r="250" fill="url(#glowB)">
-      <animateTransform attributeName="transform" type="translate" values="0 0;-30 28;0 0" dur="12s" repeatCount="indefinite"/>
-    </circle>
-
-    <rect x="26" y="26" width="1128" height="558" rx="30"
-          fill="none" stroke="url(#accent)" stroke-width="1.4" opacity=".86">
-      <animate attributeName="stroke-opacity" values=".35;1;.35" dur="5s" repeatCount="indefinite"/>
-    </rect>
-
-    <g filter="url(#shadow)">
-      <rect x="42" y="50" width="402" height="510" rx="28" fill="url(#panel)" stroke="#fff" stroke-opacity=".08"/>
-      <rect x="474" y="50" width="664" height="510" rx="28" fill="url(#panel)" stroke="#fff" stroke-opacity=".08"/>
-    </g>
-
-    <!-- Left identity panel -->
-    <g>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 -7;0 0" dur="6s" repeatCount="indefinite"/>
-      <rect x="64" y="76" width="118" height="28" rx="14" fill="#0a0a0a" stroke="#fff" stroke-opacity=".08"/>
-      <circle cx="84" cy="90" r="4" fill="#f87171"/>
-      <circle cx="100" cy="90" r="4" fill="#fbbf24"/>
-      <circle cx="116" cy="90" r="4" fill="#34d399"/>
-      <text x="64" y="128" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-            font-size="13" fill="#94a3b8">/identity/alireza</text>
-
-      <rect x="64" y="140" width="358" height="336" rx="22" fill="#0b0b0b" stroke="#fff" stroke-opacity=".08"/>
-      <rect x="64" y="140" width="358" height="336" rx="22" fill="url(#dots)" mask="url(#monoMask)" opacity=".95"/>
-
-      <text x="243" y="508" text-anchor="middle"
-            font-family="Inter, Arial, sans-serif" font-size="25" font-weight="800" fill="#f8fafc">
-        ALIREZA SHIRZAD
-      </text>
-      <text x="243" y="535" text-anchor="middle"
-            font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-            font-size="13" fill="#94a3b8">
-        FULL-STACK ENGINEER · CREATOR
-      </text>
-    </g>
-
-    <!-- Right terminal panel -->
-    <g clip-path="url(#terminalClip)">
-      <rect x="506" y="76" width="164" height="28" rx="14" fill="#0a0a0a" stroke="#fff" stroke-opacity=".08"/>
-      <circle cx="526" cy="90" r="4" fill="#f87171"/>
-      <circle cx="542" cy="90" r="4" fill="#fbbf24"/>
-      <circle cx="558" cy="90" r="4" fill="#34d399"/>
-      <text x="580" y="95" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-            font-size="12" fill="#94a3b8">profile.ts</text>
-
-      <text x="510" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-            font-size="16" fill="#22d3ee">$ whoami</text>
-      <text x="510" y="185" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-            font-size="24" font-weight="700" fill="#f8fafc">@ItIsAlireza</text>
-
-      <text x="510" y="228" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-            font-size="15" fill="#a78bfa">const</text>
-      <text x="566" y="228" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-            font-size="15" fill="#e2e8f0">developer = {</text>
-
-      <text x="534" y="260" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-            font-size="15" fill="#94a3b8">focus:</text>
-      <text x="604" y="260" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-            font-size="15" fill="#34d399">"scalable products"</text>
-
-      <text x="534" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-            font-size="15" fill="#94a3b8">mobile:</text>
-      <text x="614" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-            font-size="15" fill="#34d399">["Flutter", "Dart"]</text>
-
-      <text x="534" y="324" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-            font-size="15" fill="#94a3b8">backend:</text>
-      <text x="624" y="324" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-            font-size="15" fill="#34d399">[".NET", "Node.js"]</text>
-
-      <text x="534" y="356" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-            font-size="15" fill="#94a3b8">frontend:</text>
-      <text x="634" y="356" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-            font-size="15" fill="#34d399">["React", "TypeScript"]</text>
-
-      <text x="534" y="388" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-            font-size="15" fill="#94a3b8">building:</text>
-      <text x="634" y="388" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-            font-size="15" fill="#34d399">["MyCoffeePal", "Docsy"]</text>
-
-      <text x="534" y="420" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-            font-size="15" fill="#94a3b8">team:</text>
-      <text x="594" y="420" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-            font-size="15" fill="#34d399">"AstroDevs"</text>
-
-      <text x="510" y="452" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-            font-size="15" fill="#e2e8f0">};</text>
-
-      <text x="510" y="495" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-            font-size="16" fill="#22d3ee">$ status</text>
-      <text x="602" y="495" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-            font-size="16" fill="#f8fafc">shipping useful software</text>
-
-      <rect x="862" y="482" width="10" height="18" rx="2" fill="#22d3ee" filter="url(#softGlow)">
-        <animate attributeName="opacity" values="1;0;1" dur=".9s" repeatCount="indefinite"/>
-      </rect>
-    </g>
-
-    <text x="806" y="535" text-anchor="middle"
-          font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-          font-size="13" fill="#64748b">
-      github.com/ItIsAlireza
-    </text>
+  <!-- Window bar -->
+  <rect x="25" y="25" width="1130" height="38" rx="6" fill="#1d2939"/>
+  <g class="small">
+    <text x="46" y="50">~/ItIsAlireza</text>
+    <text x="1133" y="50" text-anchor="end" class="muted">profile.ts</text>
   </g>
+
+  <!-- Identity -->
+  <rect x="25" y="80" width="427" height="368" rx="8" fill="#152131"/>
+  <rect x="25" y="80" width="427" height="368" rx="8" fill="url(#grid)"/>
+
+  <g mask="url(#dot-mask)">
+    <use href="#letter-a" fill="#e6a66a"/>
+    <g clip-path="url(#letter-clip)">
+      <rect class="scan" x="80" y="87" width="220" height="15" fill="#ffdfaa"/>
+    </g>
+  </g>
+
+  <text x="61" y="351"
+        style="font-family:Arial,sans-serif;font-size:43px;font-weight:700">
+    Alireza Shirzad
+  </text>
+  <text x="64" y="391" class="small muted">Full-stack engineer</text>
+  <text x="64" y="418" class="small muted">Co-founder @ AstroDevs</text>
+
+  <!-- Terminal -->
+  <g class="code">
+    <text x="506" y="117" class="ginger">$ whoami</text>
+    <svg x="506" y="94" width="100" height="29" overflow="hidden">
+      <rect class="command-cover" width="100" height="29" fill="#101822"/>
+    </svg>
+
+    <text x="506" y="153" class="line"
+          style="--delay:1.25s;font-size:30px;font-weight:700">@ItIsAlireza</text>
+
+    <g class="line" style="--delay:1.45s">
+      <text x="506" y="194"><tspan class="keyword">const</tspan> developer = {</text>
+    </g>
+    <g class="line" style="--delay:1.55s">
+      <text x="529" y="226">mobile: <tspan class="value">["Flutter", "Dart"]</tspan>,</text>
+    </g>
+    <g class="line" style="--delay:1.65s">
+      <text x="529" y="258">backend: <tspan class="value">[".NET", "Node.js"]</tspan>,</text>
+    </g>
+    <g class="line" style="--delay:1.75s">
+      <text x="529" y="290">frontend: <tspan class="value">["React", "TypeScript"]</tspan>,</text>
+    </g>
+    <g class="line" style="--delay:1.85s">
+      <text x="529" y="322">building: <tspan class="value">["ATLAS", "MyCoffeePal", "Docsy"]</tspan>,</text>
+    </g>
+    <g class="line" style="--delay:1.95s">
+      <text x="529" y="354">team: <tspan class="value">"AstroDevs"</tspan></text>
+    </g>
+    <g class="line" style="--delay:2.05s">
+      <text x="506" y="386">};</text>
+      <rect class="cursor" x="535" y="370" width="9" height="18" fill="#f4b779"/>
+    </g>
+  </g>
+
+  <g class="line" style="--delay:2.2s">
+    <circle class="live-dot" cx="512" cy="426" r="5" fill="#8ad6b1"/>
+    <text x="530" y="432" class="small muted">Building ATLAS live on Kick</text>
+  </g>
+
+  <!-- Garfield's walkway -->
+  <path d="M25 461H1155 M25 571H1155" stroke="#344156"/>
+
+  <g clip-path="url(#walkway)">
+    <!-- The base translation also positions Garfield when motion is reduced. -->
+    <g transform="translate(116 471)">
+      <g class="cross">
+        <g transform="scale(2.55)" shape-rendering="crispEdges">
+
+          <!-- Far legs, shaded for depth -->
+          <g class="paw hind-far" fill="#a96540">
+            <path d="M26 20h7v6h-2v3h-2v4h3v2h-6v-7h1v-3h-1z"/>
+          </g>
+          <g class="paw front-far" fill="#ac7047">
+            <path d="M46 19h5v8h-1v6h3v2h-6v-8h-1z"/>
+          </g>
+
+          <!-- Near legs: bent hock at the rear, straighter foreleg -->
+          <g class="paw hind-near">
+            <path fill="#df9959"
+                  d="M21 19h9v6h-2v3h-3v3h-1v3h4v2h-7v-6h1v-4h-1z"/>
+            <path fill="#f5d0a0" d="M21 33h3v1h4v2h-7z"/>
+          </g>
+          <g class="paw front-near">
+            <path fill="#e6a462"
+                  d="M41 19h6v7h-1v7h4v3h-7v-2h-1v-8h-1z"/>
+            <path fill="#f8d8a7" d="M43 32h3v1h4v3h-7z"/>
+          </g>
+
+          <g class="torso">
+            <!-- Raised tail, tapered tip and ginger rings -->
+            <g class="tail">
+              <path fill="#d48a50"
+                    d="M25 17v6h-6v-2h-4v-3h-4v-4H8v-4H6V6H4V4H2V2h4v2h3v4h2v4h3v3h4v2z"/>
+              <path fill="#945a3c"
+                    d="M2 2h4v2H2z M6 6h3v2H6z M10 12h4v2h-4z M15 17h4v2h-4z"/>
+            </g>
+
+            <!-- Back, haunch, belly and rising shoulder -->
+            <path fill="#dc9253"
+                  d="M18 18h2v-4h4v-2h8v1h11v-2h5V9h5v4h2v7h-3v3h-5v2h-7v-1H29v2h-6v-2h-4v-3h-1z"/>
+            <path fill="#edb476"
+                  d="M20 17h3v-3h8v1h13v-2h4v3h-5v2H28v1h-8z"/>
+            <path fill="#f2c896"
+                  d="M29 21h10v1h5v-2h4v3h-5v2h-5v-1h-9z"/>
+            <path fill="#ad693e"
+                  d="M24 13h3v2h-1v3h-2z M30 13h3v3h-1v2h-1v-3h-1z
+                     M36 14h3v3h-1v2h-1v-3h-1z M42 13h3v3h-2v2h-1z"/>
+
+            <!-- Two triangular ears, forehead, nose bridge and jaw -->
+            <path fill="#be7848"
+                  d="M47 12V4h2v2h2v2h3V3h2v2h2v6h2v3h2v3h-2v3h-4v2h-6v-2h-3z"/>
+            <path fill="#edb075"
+                  d="M48 10V6h1v2h3v1h3V6h1v2h2v5h2v2h2v2h-3v2h-5v1h-4v-3h-2z"/>
+            <path fill="#dc9990" d="M48 6h1v2h1v2h-2z M55 6h1v2h1v2h-2z"/>
+            <path fill="#ac663e" d="M51 10h2v3h-1v-1h-1z M54 10h2v2h-1v1h-1z"/>
+            <path fill="#ffe0b2" d="M54 16h3v-2h3v1h2v2h-3v2h-5z"/>
+            <path fill="#382b27" d="M56 13h3v2h-3z"/>
+            <path fill="#fff3db" d="M57 13h1v1h-1z"/>
+            <path fill="#c58178" d="M60 15h3v1h-1v1h-2z"/>
+            <path fill="#b47649" d="M49 15h4v1h-4z M50 17h3v1h-3z"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <text x="39" y="596" class="small muted">~/garfield</text>
+  <text x="1141" y="596" text-anchor="end" class="small muted">github.com/ItIsAlireza</text>
 </svg>
